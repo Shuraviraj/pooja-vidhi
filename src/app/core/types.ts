@@ -41,6 +41,7 @@ export type Text = {
   title: L;
   subtitle?: L;
   aka?: string[];
+  source?: { name: string; url: string };
   youtube?: { id: string; by?: string; sameText: boolean };
   /** Kis Navratri din ki Devi ki aarti hai (build-content bharta hai). */
   day?: { day: number; slug: string; name: L };

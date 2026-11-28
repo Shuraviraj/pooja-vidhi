@@ -84,6 +84,7 @@ import { seo } from './seo';
       </ul>
 
       <div class="day-nav">
+        <a class="btn btn-ghost" [routerLink]="link(lang(), '/aarti')">{{ t(ui.aartiCollection, lang()) }} →</a>
         <a class="btn btn-ghost" [routerLink]="link(lang(), '/chalisa/durga')">
           {{ lang() === 'hi' ? 'श्री दुर्गा चालीसा' : 'Shri Durga Chalisa' }}
         </a>
@@ -96,7 +97,9 @@ export class NavratriPage {
   readonly lang = input.required<Lang>();
 
   protected readonly nav = navratri;
-  protected readonly texts = Object.entries(content.texts);
+  protected readonly texts = Object.entries(content.texts).filter(
+    ([id, text]) => text.day || ['aarti-ganesh', 'aarti-ambe', 'chalisa-durga'].includes(id),
+  );
   protected readonly textPath = textPath;
   protected readonly t = t;
   protected readonly ui = ui;
@@ -112,6 +115,10 @@ export class NavratriPage {
         this.lang() === 'hi'
           ? 'नवरात्रि पूजा विधि — नौ दिन की पूरी विधि, मंत्र, आरती | पूजा विधि'
           : 'Navratri Pooja Vidhi — 9 din ki poori vidhi, mantra, aarti | Pooja Vidhi',
+      description:
+        this.lang() === 'hi'
+          ? 'नवरात्रि के नौ दिनों की पूजा विधि। हर दिन की देवी, मंत्र, भोग, रंग और आरती के साथ घर पर क्रम से पूजा करें।'
+          : 'Navratri ke 9 din ki pooja vidhi. Har din ki Devi, mantra, bhog, rang aur aarti ke saath ghar par kram se pooja karein.',
     }));
   }
 }

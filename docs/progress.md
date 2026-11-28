@@ -28,6 +28,18 @@ Update after every change: what got done, what's pending, what we learned. Newes
 
 ## Log
 
+### Chalisa Sangrah
+- Header aur Home se `/chalisa/` aur `/hi/chalisa/` khulte hain. Shri Durga Chalisa apne maujooda URL par khulti hai. Sangrah YAML mein judne wale Chalisa paath khud dikhata hai.
+- Hanuman, Shiv, Ganesh, Lakshmi aur Saraswati ke paramparik paath dono language routes par jud gaye. Har naye paath ki YAML mein srot hai. Ghar par paath milane tak status draft hai.
+- Route ka page code zarurat par load hota hai. GitHub Pages build 600 kB initial budget ke andar hai, sitemap mein 66 public pages hain. 380px aur 820px par Chalisa, language switch, Aarti aur Navratri navigation verify ki.
+
+### Aarti Sangrah
+- Header aur Home se `/aarti/` aur `/hi/aarti/` khulte hain. Roz ki pooja aur Navratri ki nau Deviyon ki aartiyan ek jagah milti hain. Search dono lipiyon mein naam, doosre naam aur shuruaati bol dekhti hai.
+- Maujooda 11 aartiyon ke URLs aur content wahi hain. Saraswati Maa aur Lakshmi Maa ki paramparik aartiyan YAML mein hain. Ghar par milane tak dono draft hain.
+- Naye pages prerender hote hain aur sitemap mein aate hain. Aarti ke breadcrumbs sangrah par le jaate hain aur Navratri ke din ka link bhi milta hai. Sitemap mein har build ki tarikh ko page ka `lastmod` batana band kiya.
+- GitHub Pages ke base path ke saath build pass: 54 public URLs. Edge mein 380px aur 820px par layout, search aur language switch check kiye.
+- Deploy ke baad Search Console mein sitemap status aur Aarti Sangrah ka URL Inspection dekhein. Roz ki pooja ke liye agla feature: device par pasand ki aartiyan yaad rakhna. Agle paath: Kaal Bhairav Ashtakam aur chuninda paramparik bhajan.
+
 ### 2026-10-24 (parivar page)
 - User wanted Anuradha Paudwal ke bol online. Public = copyright issue (credit ≠ permission), so: **password page for family**.
   Aarti pages unchanged (traditional text) + "🔒 Anuradha Paudwal ji wale bol — parivar ke liye" link under the YouTube button

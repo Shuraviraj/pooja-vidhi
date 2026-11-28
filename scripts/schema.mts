@@ -81,6 +81,7 @@ export const Text = z
     subtitle: L.optional(),
     /** Doosre naam/spelling jinse log Google pe dhoondhte hain (jaise Kalratri, Kaalratri) — page pe dikhte hain. */
     aka: z.array(z.string().min(1)).optional(),
+    source: z.object({ name: z.string().min(1), url: z.string().url().startsWith("https://") }).strict().optional(),
     /**
      * Page pe "▶ Suniye" player — sirf official channel ka video.
      * sameText: kya recording mein wahi bol hain jo page pe? (false = alag rachna, bol copyright — page pe mat likho)

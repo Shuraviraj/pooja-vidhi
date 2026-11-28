@@ -32,6 +32,22 @@ import { seo } from './seo';
             </div>
           </div>
         </a>
+        <a class="card card-link puja-card" [routerLink]="link(lang(), '/aarti')">
+          <img src="art/diya.svg" alt="" width="76" height="76" />
+          <div>
+            <h3>{{ t(ui.aartiCollection, lang()) }}</h3>
+            <p class="muted">
+              {{ lang() === 'hi' ? 'रोज़ की पूजा और नवरात्रि की आरतियाँ' : 'Roz ki pooja aur Navratri ki aartiyan' }}
+            </p>
+          </div>
+        </a>
+        <a class="card card-link puja-card" [routerLink]="link(lang(), '/chalisa')">
+          <img src="art/durga.svg" alt="" width="76" height="76" />
+          <div>
+            <h3>{{ t(ui.chalisaCollection, lang()) }}</h3>
+            <p class="muted">{{ lang() === 'hi' ? 'हनुमान, शिव, गणेश, दुर्गा, लक्ष्मी और सरस्वती' : 'Hanuman, Shiv, Ganesh, Durga, Lakshmi aur Saraswati' }}</p>
+          </div>
+        </a>
       </div>
     </main>
   `,

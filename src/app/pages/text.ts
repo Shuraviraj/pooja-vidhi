@@ -51,8 +51,14 @@ import { seo } from './seo';
         }
 
         <app-text-body [text]="text" [lang]="lang()" />
+        @if (text.source; as source) {
+          <p class="muted small center">
+            {{ lang() === 'hi' ? 'पाठ का स्रोत' : 'Paath ka srot' }} · <a [href]="source.url">{{ source.name }}</a>
+          </p>
+        }
         <nav class="day-nav">
           <a class="btn btn-ghost" [routerLink]="link(lang(), '/')">← {{ t(ui.home, lang()) }}</a>
+          <a class="btn btn-ghost" [routerLink]="link(lang(), '/' + text.kind)">{{ collectionTitle() }} →</a>
           <a class="btn btn-ghost" [routerLink]="link(lang(), '/navratri')">{{ t(ui.overview, lang()) }}</a>
         </nav>
       </main>
@@ -68,6 +74,9 @@ export class TextPage {
   readonly slug = input.required<string>();
 
   protected readonly text = computed(() => getText(this.kind(), this.slug()));
+  protected readonly collectionTitle = computed(() =>
+    t(this.kind() === 'aarti' ? ui.aartiCollection : ui.chalisaCollection, this.lang()),
+  );
   protected readonly t = t;
   protected readonly ui = ui;
   protected readonly link = link;
@@ -92,7 +101,7 @@ export class TextPage {
             : `${title} ke poore bol (lyrics): "${firstLine}…"${day} Bina ads — Hinglish aur शुद्ध हिंदी mein.`,
         crumbs: [
           { name: t(ui.siteName, lang), path: '/' },
-          { name: lang === 'hi' ? 'नवरात्रि' : 'Navratri', path: '/navratri' },
+          { name: this.collectionTitle(), path: `/${text.kind}` },
           { name: title, path: `/${text.kind}/${text.slug}` },
         ],
       };
